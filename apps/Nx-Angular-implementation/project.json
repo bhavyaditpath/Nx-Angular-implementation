@@ -1,0 +1,91 @@
+{
+  "name": "Nx-Angular-implementation",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/Nx-Angular-implementation/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/Nx-Angular-implementation",
+        "browser": "apps/Nx-Angular-implementation/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/Nx-Angular-implementation/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/Nx-Angular-implementation/public"
+          }
+        ],
+        "styles": ["apps/Nx-Angular-implementation/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "Nx-Angular-implementation:build:production"
+        },
+        "development": {
+          "buildTarget": "Nx-Angular-implementation:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "extract-i18n": {
+      "executor": "@angular/build:extract-i18n",
+      "options": {
+        "buildTarget": "Nx-Angular-implementation:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/Nx-Angular-implementation/jest.config.ts",
+        "tsConfig": "apps/Nx-Angular-implementation/tsconfig.spec.json"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "Nx-Angular-implementation:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/Nx-Angular-implementation/browser",
+        "spa": true
+      }
+    }
+  }
+}
